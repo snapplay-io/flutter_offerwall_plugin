@@ -186,6 +186,18 @@ public class S2OfferwallFlutterPlugin: NSObject, FlutterPlugin, FlutterStreamHan
       else {
         result(FlutterError(code: "NO_VIEWCONTROLLER", message: "No root view controller", details: nil))
       }
+    case "setEventAdFreeUntil":
+      // 이벤트 RV 광고 제거권 만료시각 (epoch millis). Dart int 는 NSNumber 로 온다.
+      guard let args = call.arguments as? [String: Any],
+            let untilMillis = (args["untilMillis"] as? NSNumber)?.int64Value else {
+        result(FlutterError(code: "INVALID_ARGUMENT", message: "untilMillis is required", details: nil))
+        return
+      }
+
+      S2Offerwall.setEventAdFreeUntil(untilMillis)
+      result(nil)
+    case "getEventAdFreeUntil":
+      result(NSNumber(value: S2Offerwall.getEventAdFreeUntil()))
     case "closeTop":
       S2Offerwall.closeTop() {
         result(nil)

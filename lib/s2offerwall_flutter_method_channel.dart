@@ -100,6 +100,17 @@ class MethodChannelS2OfferwallFlutter extends S2OfferwallFlutterPlatform {
   }
 
   @override
+  Future<void> setEventAdFreeUntil(int untilMillis) async {
+    await methodChannel.invokeMethod('setEventAdFreeUntil', {'untilMillis': untilMillis});
+  }
+
+  @override
+  Future<int> getEventAdFreeUntil() async {
+    final ret = await methodChannel.invokeMethod<int>('getEventAdFreeUntil');
+    return ret ?? 0;
+  }
+
+  @override
   Future<void> closeTop() async {
     await methodChannel.invokeMethod('closeTop');
   }

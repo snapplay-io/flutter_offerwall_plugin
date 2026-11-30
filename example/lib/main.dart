@@ -205,6 +205,9 @@ class _MyAppState extends State<MyApp> {
             children: [
               ElevatedButton(
                 onPressed: () async {
+                  await S2OfferwallFlutter.setEventAdFreeUntil(
+                    DateTime.now().add(const Duration(minutes: 2)).millisecondsSinceEpoch,
+                  );
                   await S2OfferwallFlutter.showOfferwall("main");
                   //await S2OfferwallFlutter.openAdItem(292387, true, "cpu_click");
                   //appState.getNext();
@@ -235,7 +238,7 @@ class _MyAppState extends State<MyApp> {
                 children: [
                   OutlinedButton(
                     onPressed: () async {
-                      await S2OfferwallFlutter.setUserName("flutter@gmail.com", "Flutter 사용자");
+                      await S2OfferwallFlutter.setUserName("kimz71@gmail.com", "Flutter 사용자");
                       setState(() => _helpdeskResult = "setUserName 완료");
                     },
                     child: const Text('로그인'),

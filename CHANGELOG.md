@@ -95,3 +95,6 @@
 ## 1.0.41
 * 2026.11.20
 * Android/iOS SDK v.1.0.41 적용 (고객센터 화면 openHelpdesk API 추가)
+## 1.0.42
+* 2026.11.30
+* Android/iOS SDK v1.0.42 적용

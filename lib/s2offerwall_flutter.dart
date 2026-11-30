@@ -228,6 +228,22 @@ class S2OfferwallFlutter {
     return S2OfferwallFlutterPlatform.instance.openHelpdesk(tab);
   }
 
+  /// 이벤트 RV 광고 제거권의 만료시각을 설정한다. (자체 앱 전용 기능)
+  ///
+  /// 만료시각 전까지 광고 제거가 허용된 이벤트의 무료 참여에서 리워드 광고를 보여주지 않는다.
+  /// [setUserName] 이후에 호출한다. 사용자가 바뀌면 SDK 가 자동으로 해제(0)한다.
+  ///
+  /// [untilMillis] 만료시각 (epoch milliseconds). 기기 시각이 아니라 구매 서버/영수증 기준 값을 넣는다.
+  /// 0 이면 제거권을 해제한다.
+  static Future<void> setEventAdFreeUntil(int untilMillis) {
+    return S2OfferwallFlutterPlatform.instance.setEventAdFreeUntil(untilMillis);
+  }
+
+  /// [setEventAdFreeUntil] 로 설정한 만료시각. 설정하지 않았거나 해제했으면 0.
+  static Future<int> getEventAdFreeUntil() {
+    return S2OfferwallFlutterPlatform.instance.getEventAdFreeUntil();
+  }
+
   static Future<void> closeTop() {
     return S2OfferwallFlutterPlatform.instance.closeTop();
   }

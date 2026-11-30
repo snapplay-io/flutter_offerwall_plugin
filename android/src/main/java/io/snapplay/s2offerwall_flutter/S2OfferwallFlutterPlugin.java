@@ -204,6 +204,15 @@ public class S2OfferwallFlutterPlugin implements FlutterPlugin, MethodChannel.Me
             String tab = call.argument("tab");
             result.success(S2Offerwall.openHelpdesk(activity, tab));
         }
+        else if ("setEventAdFreeUntil".equals(call.method)) {
+            // 이벤트 RV 광고 제거권 만료시각 (epoch millis). Dart int 는 크기에 따라 Integer/Long 으로 오므로 Number 로 받는다.
+            Number untilMillis = call.argument("untilMillis");
+            S2Offerwall.setEventAdFreeUntil(activity, untilMillis != null ? untilMillis.longValue() : 0L);
+            result.success(null);
+        }
+        else if ("getEventAdFreeUntil".equals(call.method)) {
+            result.success(S2Offerwall.getEventAdFreeUntil(activity));
+        }
         else if ("closeTop".equals(call.method)) {
             S2Offerwall.closeTop();
             result.success(null);

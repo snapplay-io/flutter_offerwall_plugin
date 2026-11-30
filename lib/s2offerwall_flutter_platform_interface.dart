@@ -79,6 +79,14 @@ abstract class S2OfferwallFlutterPlatform extends PlatformInterface {
     throw UnimplementedError('openHelpdesk() has not been implemented.');
   }
 
+  Future<void> setEventAdFreeUntil(int untilMillis) {
+    throw UnimplementedError('setEventAdFreeUntil() has not been implemented.');
+  }
+
+  Future<int> getEventAdFreeUntil() {
+    throw UnimplementedError('getEventAdFreeUntil() has not been implemented.');
+  }
+
   Future<void> closeTop() {
     throw UnimplementedError('closeTop() has not been implemented.');
   }
