@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/snapplay-io/ios_offerwall_sdk.git",
       "state" : {
-        "revision" : "4ce2657666a0f8dc999065040c32e40d72e903c2",
-        "version" : "1.0.42"
+        "revision" : "59bb6350a7be9e6c99103d144568faae82cb93fc",
+        "version" : "1.0.43"
       }
     },
     {
